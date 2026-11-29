@@ -14,6 +14,7 @@ Tento priečinok spolu so zvyškom repozitára obsahuje všetko, čo treba na vy
 | `components/<Komponent>/preview.html` | `docs/artefakt/components/<Komponent>/preview.html` |
 | `components/Cover/preview.html` | `docs/artefakt/components/Cover/preview.html` |
 | `assets/<Skupina>/*` (logá ako uploady) + `README.md` | `brand/logos/<Skupina>/*` |
+| `assets/Ihrisko/*` (SVG ako uploady) + `README.md` | `brand/ilustracie/ihrisko/*` |
 
 Názov systému: **SFZ Design System**, namespace `SFZ`, knižnice: žiadne (React 18 sa načíta automaticky).
 
