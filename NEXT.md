@@ -1,6 +1,6 @@
 # NEXT – otvorené body
 
-Stav k 29. 11. 2026 (v1.14.0). Pred tvrdením, že bod je otvorený, overte `git log`.
+Stav k 29. 11. 2026 (v1.15.0). Pred tvrdením, že bod je otvorený, overte `git log`.
 
 ## Rozhodnúť
 - [ ] **Podmienky použitia (`LICENSE.md`)**: dať na kontrolu právnemu oddeleniu SFZ. Od 17. 11. 2026 (Ján Letko) bez súhlasu SFZ smú obsah používať a upravovať len zamestnanci SFZ; zmluvní partneri potrebujú písomný súhlas.
@@ -14,6 +14,12 @@ Stav k 29. 11. 2026 (v1.14.0). Pred tvrdením, že bod je otvorený, overte `git
 ## Ihrisko (ADR 0006)
 - [x] V aplikácii Rozvoj klubu nahradený vlastný `src/components/sfz/pitch-scene.tsx` a `pitch-scene.css` komponentom `PitchScene` z balíka (názvy rolí z next-intl cez `roleLabels`, pozadie cez `.sfz-pitch-backdrop`) – jej PR #546 s v1.14.1, zlúčený 29. 11. 2026; súbežný PR #547 zavretý ako nahradený.
 - [ ] Generátor SVG (`npm run build:ilustracie`) potrebuje Node ≥ 23.6 (načíta `.ts` priamo); CI beží na Node 22, ale SVG len kontroluje testom cez Vitest. Pri prechode CI na Node 24 zvážiť spúšťanie generátora aj v CI.
+
+## Logo Ihrisko (ADR 0007)
+- [ ] Po vydaní v1.15.0: v aplikácii (Ihrisko, krok C7 jej ADR 0089) nahradiť logo v hlavičke a na prihlásení (D), favicon (malá ikona), ikonu a OG obrázok.
+- [ ] Preniesť skupinu `Ihrisko` do artefaktu SFZ Design System (assety).
+- [ ] Podznačky programov pod Ihriskom (mentoring a vzdelávanie rozhodcov, delegátov a pozorovateľov rozhodcov) – po potvrdení názvov Jánom, každá s vlastným ADR.
+- [ ] Ukázať logo marketingu SFZ (vlastník manuálu).
 
 ## Logo Rozvoj klubu (ADR 0005)
 - [x] **Písmeno J** v logu Rozvoj klubu je z Gill Sans Nova SemiBold – písma log manuálu (17. 11. 2026); od 18. 11. 2026 stojí na účiarí a vo výške verzálok (v1.12.1).
