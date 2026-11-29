@@ -8,6 +8,9 @@ Pracovný denník repozitára. Najnovší záznam hore. E‑maily, tokeny a ID s
 - Skupina `brand/logos/Ihrisko/` (A × farebný/biely/čierny, D × farebný/tmavý/biely, D-značka × farebná/biela, ikona, malá ikona; SVG + PNG, README) a ADR 0007. Výber Jána Letka 29. 11. 2026 na plátne Claude Design: A pre projekt, D pre aplikáciu (aj prihlásenie), ikona I2 od 48 px, favicon bez znaku s výkopovým bodom, tenké čiary.
 - SVG generované skriptom z kriviek `Vzdelavanie-trenerov/` a glyfov Gill Sans Nova SemiBold; PNG vykreslené v headless Chromiu (logá 1600 px na šírku, ikony 1024 × 1024).
 
+**Artefakt**
+- Logá prenesené do artefaktu SFZ Design System (verzia 50) ako skupina `Ihrisko-logo`: skupina `Ihrisko` tam od v1.14.0 patrí ilustrácii ihriska a asset skupiny sa nesmú zlúčiť. Mapovanie doplnené v `docs/artefakt/README.md`.
+
 **Čo nefungovalo a prečo**
 - Favicon so znakom SFZ – pri 16 px nečitateľný; favicon s „i“ v stredovom kruhu – číta sa ako ikona informácie. Hrubšie čiary ihriska – Ján vybral tenké. Varianty B a C – zamietnuté v prospech D (ADR 0007).
 

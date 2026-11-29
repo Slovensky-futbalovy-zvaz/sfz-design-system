@@ -17,7 +17,7 @@ Stav k 29. 11. 2026 (v1.15.0). Pred tvrdením, že bod je otvorený, overte `git
 
 ## Logo Ihrisko (ADR 0007)
 - [ ] Po vydaní v1.15.0: v aplikácii (Ihrisko, krok C7 jej ADR 0089) nahradiť logo v hlavičke a na prihlásení (D), favicon (malá ikona), ikonu a OG obrázok.
-- [ ] Preniesť skupinu `Ihrisko` do artefaktu SFZ Design System (assety).
+- [x] Logo v artefakte SFZ Design System ako skupina assetov `Ihrisko-logo` (29. 11. 2026, verzia artefaktu 50) – `Ihrisko` v artefakte sú ilustrácie.
 - [ ] Podznačky programov pod Ihriskom (mentoring a vzdelávanie rozhodcov, delegátov a pozorovateľov rozhodcov) – po potvrdení názvov Jánom, každá s vlastným ADR.
 - [ ] Ukázať logo marketingu SFZ (vlastník manuálu).
 
@@ -30,4 +30,5 @@ Stav k 29. 11. 2026 (v1.15.0). Pred tvrdením, že bod je otvorený, overte `git
 
 ## Synchronizácia s artefaktom
 - Zmeny tokenov, komponentov a log robiť tu; do artefaktu SFZ Design System ich prenášať pri vydaní novej verzie (mapovanie v `docs/artefakt/README.md`). Písma z `brand/fonts/` a `LICENSE.md` sa neprenášajú.
+- [x] Artefakt zodpovedá v1.15.0 (29. 11. 2026, verzia artefaktu 50): logo Ihrisko ako skupina `Ihrisko-logo`, riadok v brand booku.
 - [x] Artefakt zodpovedá v1.14.0 (29. 11. 2026, verzia artefaktu 48): ikony z v1.13.0, `PitchScene` so zdrojmi, náhľadom a README, SVG ihriska ako skupina assetov `Ihrisko`.
