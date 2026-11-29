@@ -24,4 +24,4 @@ Stav k 29. 11. 2026 (v1.14.0). Pred tvrdením, že bod je otvorený, overte `git
 
 ## Synchronizácia s artefaktom
 - Zmeny tokenov, komponentov a log robiť tu; do artefaktu SFZ Design System ich prenášať pri vydaní novej verzie (mapovanie v `docs/artefakt/README.md`). Písma z `brand/fonts/` a `LICENSE.md` sa neprenášajú.
-- [ ] Preniesť do artefaktu v1.13.0 (7 nových ikon) a v1.14.0 (`PitchScene`, `pitch-scene-data.ts`, náhľad, SVG ihriska ako assety); artefakt zodpovedá v1.12.1.
+- [x] Artefakt zodpovedá v1.14.0 (29. 11. 2026, verzia artefaktu 48): ikony z v1.13.0, `PitchScene` so zdrojmi, náhľadom a README, SVG ihriska ako skupina assetov `Ihrisko`.
