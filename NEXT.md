@@ -12,7 +12,7 @@ Stav k 29. 11. 2026 (v1.14.0). Pred tvrdením, že bod je otvorený, overte `git
 - [ ] Build skript pre `components/bundle.js` (napr. esbuild) – dnes sa zmeny v `components/src` prenášajú do bundla ručne.
 
 ## Ihrisko (ADR 0006)
-- [ ] V aplikácii Rozvoj klubu po vydaní v1.14.0 nahradiť vlastný `src/components/sfz/pitch-scene.tsx` a `pitch-scene.css` komponentom `PitchScene` z balíka (názvy rolí z next-intl cez `roleLabels`, pozadie cez `.sfz-pitch-backdrop`). Rozpracované: Rozvoj klubu PR #547 (zatiaľ s dočasným prepisom `align-items`); po vydaní v1.14.1 zvýšiť balík a prepis zmazať.
+- [x] V aplikácii Rozvoj klubu nahradený vlastný `src/components/sfz/pitch-scene.tsx` a `pitch-scene.css` komponentom `PitchScene` z balíka (názvy rolí z next-intl cez `roleLabels`, pozadie cez `.sfz-pitch-backdrop`) – jej PR #546 s v1.14.1, zlúčený 29. 11. 2026; súbežný PR #547 zavretý ako nahradený.
 - [ ] Generátor SVG (`npm run build:ilustracie`) potrebuje Node ≥ 23.6 (načíta `.ts` priamo); CI beží na Node 22, ale SVG len kontroluje testom cez Vitest. Pri prechode CI na Node 24 zvážiť spúšťanie generátora aj v CI.
 
 ## Logo Rozvoj klubu (ADR 0005)
