@@ -13,7 +13,8 @@ Tento priečinok spolu so zvyškom repozitára obsahuje všetko, čo treba na vy
 | `components/<Komponent>/README.md` | `components/docs/<Komponent>.md`, pre slajdy `docs/prezentacie/<Vzor>.md`, pre grafy `docs/grafy/<Vzor>.md` |
 | `components/<Komponent>/preview.html` | `docs/artefakt/components/<Komponent>/preview.html` |
 | `components/Cover/preview.html` | `docs/artefakt/components/Cover/preview.html` |
-| `assets/<Skupina>/*` (logá ako uploady) + `README.md` | `brand/logos/<Skupina>/*` |
+| `assets/<Skupina>/*` (logá ako uploady) + `README.md` | `brand/logos/<Skupina>/*` (okrem `Ihrisko`) |
+| `assets/Ihrisko-logo/*` (logá ako uploady) + `README.md` | `brand/logos/Ihrisko/*` – názov `Ihrisko` v artefakte patrí ilustrácii |
 | `assets/Ihrisko/*` (SVG ako uploady) + `README.md` | `brand/ilustracie/ihrisko/*` |
 
 Názov systému: **SFZ Design System**, namespace `SFZ`, knižnice: žiadne (React 18 sa načíta automaticky).
