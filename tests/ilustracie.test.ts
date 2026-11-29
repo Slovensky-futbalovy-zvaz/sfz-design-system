@@ -51,6 +51,8 @@ describe("ilustrácia ihriska (PitchScene a brand/ilustracie/ihrisko)", () => {
 
   it("pozadie: 6 %, v tmavej téme ×1,3 – v aplikáciách aj na slajdoch", () => {
     expect(css).toMatch(/\.sfz-pitch-backdrop\{--sfz-pitch-backdrop-opacity:0\.06;/);
+    // obrázok sa nesmie natiahnuť na výšku stránky – značky sú v percentách obrázka (1.14.1)
+    expect(css).toMatch(/\.sfz-pitch-backdrop\{[^}]*display:flex;align-items:flex-start;/);
     expect(css).toContain('[data-theme="dark"] .sfz-pitch-backdrop{--sfz-pitch-backdrop-opacity:0.078}');
     const slide = readFileSync(join(root, "templates/prezentacie/slide.css"), "utf8");
     expect(slide).toMatch(/\.slide--ihrisko::before \{[^}]*opacity: 0\.06;/);

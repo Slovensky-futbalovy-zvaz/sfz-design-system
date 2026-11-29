@@ -433,7 +433,7 @@
 .sfz-pitch__label--lost{top:50%;right:calc(100% + 8px);left:auto;border-color:var(--danger);color:var(--danger-ink);transform:translateY(-50%)}
 @container (max-width:560px){.sfz-pitch__label,.sfz-pitch__number{display:none}}
 /* Jemné pozadie stránky: 6 % obrázka, v tmavej téme ×1,3 (Ján Letko, 29. 11. 2026). Rodič: position:relative; isolation:isolate. */
-.sfz-pitch-backdrop{--sfz-pitch-backdrop-opacity:0.06;position:absolute;inset:0;z-index:-1;display:flex;justify-content:center;padding-top:var(--space-5);overflow:hidden;opacity:var(--sfz-pitch-backdrop-opacity);pointer-events:none}
+.sfz-pitch-backdrop{--sfz-pitch-backdrop-opacity:0.06;position:absolute;inset:0;z-index:-1;display:flex;align-items:flex-start;justify-content:center;padding-top:var(--space-5);overflow:hidden;opacity:var(--sfz-pitch-backdrop-opacity);pointer-events:none}
 [data-theme="dark"] .sfz-pitch-backdrop{--sfz-pitch-backdrop-opacity:0.078}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sfz-pitch-backdrop{--sfz-pitch-backdrop-opacity:0.078}}
 .sfz-pitch-backdrop__landscape{display:none;width:min(100%,1400px)}
