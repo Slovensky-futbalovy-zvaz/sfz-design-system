@@ -1,0 +1,14 @@
+<!-- @dsCard group="Obsah" height=700 subtitle="Ihrisko s rolami klubu – pozadie a stránka 404" -->
+<style>body{margin:0;padding:16px;background:var(--surface);color:var(--ink);font-family:var(--font-sans)}.col{display:flex;flex-direction:column;gap:16px;max-width:760px}.box{position:relative;isolation:isolate;min-height:120px;padding:16px;border:1px solid var(--border);border-radius:var(--radius-md)}.box p{margin:0}</style>
+<div id="root"></div>
+<script>
+const h=React.createElement, S=SFZ;
+function App(){
+return h("div",{className:"col"},
+ h(S.PitchScene,{labels:true,lost:true}),
+ h("div",{className:"box"},
+  h("div",{className:"sfz-pitch-backdrop"},h(S.PitchScene,{className:"sfz-pitch-backdrop__landscape"}),h(S.PitchScene,{className:"sfz-pitch-backdrop__portrait",portrait:true})),
+  h("p",{className:"headline"},"Pozadie stránky"),
+  h("p",{style:{color:"var(--ink-muted)"}},"Ihrisko za obsahom so 6 % krytosťou, v tmavej téme ×1,3.")));}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script>

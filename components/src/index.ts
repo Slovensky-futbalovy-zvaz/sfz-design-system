@@ -8,3 +8,5 @@ export { Tabs, SectionTabs, NavBar, TabBar, Modal, Drawer, MenuPanel, MenuSheet,
 export type { TabsProps, TabItem, SectionTab, SectionTabsProps, NavBarProps, NavItem, TabBarProps, TabBarItem, ModalProps, DrawerProps, LinkComponent, MenuLink, MenuSection, MenuPanelProps, MenuSheetProps, BottomSheetProps, BreadcrumbItem, BreadcrumbsProps, SearchFieldProps, SearchHit, SearchResultsProps } from "./navigation";
 export { Table, DataTable, Calendar } from "./data";
 export type { TableProps, Column, DataTableProps, CalendarProps, CalendarEvent } from "./data";
+export { PitchScene } from "./pitch-scene";
+export type { PitchSceneProps, PitchRole } from "./pitch-scene";

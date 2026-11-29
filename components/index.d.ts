@@ -473,3 +473,21 @@ export interface CalendarProps {
     className?: string;
 }
 export function Calendar({ value, onChange, month, onMonthChange, events, min, max, className }: CalendarProps): React.JSX.Element;
+
+// ---- pitch-scene ----
+/** Role klubu okolo ihriska. */
+export type PitchRole = "coach" | "teamManager" | "clubBoard" | "parents" | "fans" | "volunteers" | "mentor";
+export interface PitchSceneProps extends React.HTMLAttributes<HTMLDivElement> {
+    /** Názvy rolí pod značkami (skryté, keď je obrázok užší ako 560 px). */
+    labels?: boolean;
+    /** Návštevník mimo štadióna so stopou von z brány – stránka 404. */
+    lost?: boolean;
+    /** Štadión otočený na výšku (mobil, slajd na výšku). */
+    portrait?: boolean;
+    /** Vlastné názvy rolí, napr. preklad; chýbajúce ostanú slovenské. */
+    roleLabels?: Partial<Record<PitchRole, string>>;
+    /** Popis pri návštevníkovi (`lost` + `labels`), predvolené „Vy“. */
+    lostLabel?: string;
+}
+/** Ihrisko na štadióne s rolami klubu – dekorácia (aria-hidden), farby z tokenov podľa témy. */
+export function PitchScene({ labels, lost, portrait, roleLabels, lostLabel, className, ...rest }: PitchSceneProps): React.JSX.Element;

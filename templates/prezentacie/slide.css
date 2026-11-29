@@ -112,3 +112,19 @@ ul.bullets { padding-left: 40px; display: grid; gap: var(--space-4); } /* zastar
 .qr-card { position: absolute; right: var(--space-9); top: 360px; width: 340px; background: var(--white); border-radius: var(--radius-lg); padding: 28px; display: grid; justify-items: center; gap: var(--space-3); }
 .qr-card img { width: 284px; height: 284px; }
 .qr-card p { color: var(--black); font-weight: 700; text-align: center; }
+
+/* ---- Od 1.14.0 ---- */
+
+/* Ihrisko v pozadí (.slide--ihrisko): titulný slajd alebo predel. Hotové SVG z brand/ilustracie/ihrisko/,
+   krytosť 6 %, v tmavej téme tmavá verzia ×1,3 (7,8 %) – rovnako ako pozadie aplikácií (PitchScene).
+   Nikdy na obsahovom slajde s textom a číslami a nikdy s vyššou krytosťou. */
+.slide--ihrisko { isolation: isolate; }
+.slide--ihrisko::before {
+  content: ""; position: absolute; inset: 40px 0; z-index: -1; pointer-events: none;
+  background: url("../../brand/ilustracie/ihrisko/ihrisko-na-sirku-svetle.svg") center / contain no-repeat;
+  opacity: 0.06;
+}
+[data-theme="dark"] .slide--ihrisko::before { background-image: url("../../brand/ilustracie/ihrisko/ihrisko-na-sirku-tmave.svg"); opacity: 0.078; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .slide--ihrisko::before { background-image: url("../../brand/ilustracie/ihrisko/ihrisko-na-sirku-tmave.svg"); opacity: 0.078; }
+}

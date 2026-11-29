@@ -2,6 +2,23 @@
 
 Pracovný denník repozitára. Najnovší záznam hore. E‑maily, tokeny a ID sú v zápisoch maskované.
 
+## 2026-11-29 – v1.14.0: ilustrácia ihriska (`PitchScene`)
+
+**Čo sa urobilo**
+- Komponent `PitchScene` prevzatý z aplikácie Rozvoj klubu (`src/components/sfz/pitch-scene.tsx` a `.css`, jej PR #541; schválený návrh „Ihrisko – pozadie a 404“) – bez next-intl: názvy rolí sú prop `roleLabels` s predvolenými slovenskými. Štýly ako `.sfz-pitch*` v `bundle.css`, pozadie `.sfz-pitch-backdrop`.
+- Kresba (tvary, hráči, roly, farby častí ako názvy tokenov) je v `components/src/pitch-scene-data.ts` – čistý TS bez JSX, aby ho načítal komponent aj `scripts/build-ilustracie.mjs`. Ten generuje štyri SVG do `brand/ilustracie/ihrisko/` s farbami zapečenými z `tokens.json`.
+- Šablóna slajdov: `.slide--ihrisko` (pseudo-element pod obsahom, `isolation: isolate`) na titule, voliteľne na predele; náhľad `01-titul.png` nanovo (headless Chrome 960 × 540).
+- ADR 0006, README ilustrácie, brand book (časť Ilustrácie), README, `SlideTitle`, `SlideSection`, skill.
+
+**Čo treba vedieť**
+- Testy (`tests/ilustracie.test.ts`): SVG sú aktuálne, `bundle.css` má pre každú časť rovnaké tokeny ako `PITCH_PAINT`, `bundle.js` vykreslí `PitchScene` znak po znaku rovnako ako zdroj (vyhodnotí bundle s Reactom a porovná `renderToStaticMarkup`), cesty v `slide.css` existujú.
+- `bundle.js` stále ručne: sekcie `pitch-scene-data.ts` a `pitch-scene.tsx` sú výstup esbuildu (`--jsx-factory=React.createElement`) s premenovaným `React6` a `cx5`.
+- Vizuálne overené v prehliadači: SVG vo svetlej aj tmavej verzii, ukážka komponentu vo svetlej aj tmavej téme (s popismi aj ako pozadie), titulný slajd vo svetlej aj tmavej téme.
+- Značky v SVG majú rovnaký priemer na šírku aj na výšku (3,1 % šírky kresby na šírku), aby boli na výšku čitateľné ako na mobile, kde CSS drží minimum 16 px.
+
+**Čo nefungovalo a prečo**
+- Prvé premenovanie `cx` → `cx5` v bundli regulárnym výrazom zasiahlo aj SVG atribút `cx` kruhov – stredový kruh a lopta sa kreslili v rohu. Odhalil to vizuálny náhľad; odvtedy to stráži test porovnania bundla so zdrojom.
+
 ## 2026-11-18 – v1.13.0: ikony pre účet a vzhľad
 
 **Čo sa urobilo**

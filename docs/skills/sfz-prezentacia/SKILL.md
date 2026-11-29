@@ -24,7 +24,7 @@ Potom navrhni osnovu (bloky, minutáž, počet slajdov) a počkaj na schválenie
 
 ## 3. Skladba prezentácie (vzory SFZ)
 
-1. **Titul** – modrá plocha, eyebrow s miestom a dátumom, názov, podtitul, meno v päte.
+1. **Titul** – modrá plocha, eyebrow s miestom a dátumom, názov, podtitul, meno v päte. Voliteľne ihrisko v pozadí (`brand/ilustracie/ihrisko/ihrisko-na-sirku-svetle.svg`, krytosť 6 %, nikdy viac); to isté smie mať predel.
 2. **Predel bloku** – modrá plocha, „Blok N · obdobie · minúty“, názov bloku, jedna veta; každý blok začína predelom.
 3. **Obsahový slajd** – biela plocha, hore modrý pás na celú šírku (104 px, `surface-brand`) s bielym textom „Blok N · téma“ verzálkami, pod ním nadpis s jednou myšlienkou (max. 2 riadky), zoznam max. 5 položiek, voliteľne karta s číslom vpravo (mriežka 7+5).
    - **Žiadne klasické odrážky.** Zoznam je vždy vzor `LinkList`: zvislá linka 6 px vľavo (`brand-blue-ink`, neutrálny stĺpec `grey-9`), tučný začiatok (`slide-list-title`, 28 px) a pod ním vysvetlenie (`slide-list-text`, 24 px, `ink-muted`). Dôležité fakty (miesto, počet, historka) patria do vysvetlenia na slajde, nie len do poznámok.

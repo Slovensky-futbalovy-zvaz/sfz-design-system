@@ -45,7 +45,7 @@ Bundle `components/bundle.js` vystavuje `window.SFZ` (React 18, bez ďalších z
 
 - **Ovládacie prvky:** `Button`, `IconButton`
 - **Formuláre:** `Input`, `Textarea`, `Select`, `Checkbox`, `Toggle` (všetky s `label`, `hint`, `error`; obal `Field`)
-- **Obsah:** `Card`, `Frame` (rám bloku obsahu), `Badge`, `Chip`, `Avatar`, `Accordion`, `Icon`
+- **Obsah:** `Card`, `Frame` (rám bloku obsahu), `Badge`, `Chip`, `Avatar`, `Accordion`, `Icon`, `PitchScene` (ilustrácia ihriska)
 - **Spätná väzba:** `Alert`, `Toast`, `Skeleton`, `EmptyState`, `ProgressBar`
 - **Navigácia:** `Tabs`, `SectionTabs` (podstránky sekcie ako kapsule), `NavBar` (desktop), `TabBar` (mobil), `Stepper`, `MenuSheet` / `MenuPanel` (celé menu), `Breadcrumbs`, `SearchField` a `SearchResults` (hľadanie v hlavičke)
 - **Prekrytia:** `Modal` (na mobile sheet zdola), `Drawer`, `BottomSheet` (mobil, nad TabBarom)
@@ -89,6 +89,14 @@ Vzory (nie React komponenty, platia pre ECharts, Recharts aj vlastné SVG): `Bar
 - **Písmo log**: Gill Sans Nova (`brand/fonts/Gill-Sans-Nova/`) – názvy podznačiek a podtitul loga SFZ SemiBold, „SFZ“ Bold. Len pre logá a tlač; web používa systémové písmo (časť Typografia).
 - **Písmo ročníkových log**: Graphik (`brand/fonts/Graphik/`) – číslice ročníka Regular, „GRASSROOTS GALA“ Black. Len pre logá a tlač.
 - Ročníkové varianty (Futbalista roka, Grassroots Gala) treba každý rok doplniť z aktuálneho manuálu.
+
+## Ilustrácie
+
+- **Ihrisko s rolami klubu** (ADR 0006): štadión s jedenástkou 4-3-3 a ľuďmi okolo klubu – tréner, tímový manažér, vedenie klubu, rodičia, fanúšikovia, dobrovoľníci, mentor zväzu. Bez rozhodcu. Kreslené len tokenmi.
+- Na webe komponent `PitchScene`: pozadie stránky (`.sfz-pitch-backdrop`, na mobile na výšku, od 640 px na šírku) alebo ilustrácia stránky 404 (`labels lost`). Názvy rolí sú prop `roleLabels`, predvolené slovensky.
+- Na slajdy a do dokumentov hotové SVG v `brand/ilustracie/ihrisko/`: na šírku (1200 × 820) a na výšku (820 × 1200), svetlá a tmavá verzia, bez popisov a bez návštevníka. Farby sú zapečené z tokenov; generuje ich `npm run build:ilustracie`, ručne sa neupravujú.
+- Ako pozadie vždy krytosť **6 %**, v tmavej téme ×1,3 (**7,8 %**) – v aplikácii aj na slajde (`slide--ihrisko` na titule a predele). Na modrej ploche svetlá verzia. Nikdy viac, nikdy pod obsahový slajd s textom a číslami, jedno ihrisko na obrazovku.
+- Je to dekorácia: skrytá pred čítačkou (`aria-hidden`), nič v nej nie je klikateľné, bez animácie.
 
 ## QR kód
 

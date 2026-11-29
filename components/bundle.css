@@ -406,3 +406,36 @@
 .sfz-progress__bar{display:block;height:100%;border-radius:inherit;background:var(--brand-blue-ink);transition:width var(--duration-base) var(--easing-standard)}
 .sfz-progress--success .sfz-progress__bar{background:var(--success)}
 @media (prefers-reduced-motion:reduce){.sfz-accordion__chevron,.sfz-progress__bar{transition:none}}
+
+/* ---------- PitchScene (ilustrácia štadióna; tvary a farby = PITCH_PAINT v pitch-scene-data.ts) ---------- */
+.sfz-pitch{--sfz-pitch-mark:max(16px,3.1cqw);position:relative;width:100%;container-type:inline-size}
+.sfz-pitch>svg{display:block;width:100%;height:auto}
+.sfz-pitch__wall{fill:var(--surface-raised);stroke:var(--hairline);stroke-width:1.5}
+.sfz-pitch__seat{fill:none;stroke:var(--border-strong);stroke-width:2.5;stroke-dasharray:0.5 9;stroke-linecap:round;stroke-linejoin:round;opacity:0.6}
+.sfz-pitch__gate{fill:var(--surface)}
+.sfz-pitch__gate-line{fill:none;stroke:var(--brand-blue-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0.35}
+.sfz-pitch__box{fill:var(--brand-blue-tint);stroke:var(--brand-blue-ink);stroke-width:1.5;opacity:0.9}
+.sfz-pitch__apron{fill:var(--surface)}
+.sfz-pitch__grass{fill:var(--brand-blue-tint)}
+.sfz-pitch__stripes{fill:var(--brand-blue);opacity:0.06}
+.sfz-pitch__line{fill:none;stroke:var(--brand-blue-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0.75}
+.sfz-pitch__dot{fill:var(--brand-blue-ink);opacity:0.75}
+.sfz-pitch__tech{fill:none;stroke:var(--brand-blue-ink);stroke-width:1.5;stroke-dasharray:6 6;opacity:0.6}
+.sfz-pitch__bench{fill:var(--surface-raised);stroke:var(--border-strong);stroke-width:1.5}
+.sfz-pitch__ball{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.sfz-pitch__trail{fill:none;stroke:var(--danger);stroke-width:2.5;stroke-dasharray:2 8;stroke-linecap:round;stroke-linejoin:round}
+.sfz-pitch__mark{position:absolute;box-sizing:border-box;display:flex;width:var(--sfz-pitch-mark);height:var(--sfz-pitch-mark);align-items:center;justify-content:center;border-radius:var(--radius-pill);transform:translate(-50%,-50%);font-family:var(--font-sans)}
+.sfz-pitch__mark>svg{width:54%;height:54%}
+.sfz-pitch__mark--player{background:var(--brand-blue);color:var(--on-brand);box-shadow:0 0 0 2px var(--surface);font-size:calc(var(--sfz-pitch-mark) * 0.42);font-weight:700;font-variant-numeric:tabular-nums}
+.sfz-pitch__mark--role{border:1.5px solid var(--brand-blue-ink);background:var(--surface);color:var(--brand-blue-ink);box-shadow:0 0 0 3px var(--surface)}
+.sfz-pitch__mark--lost{background:var(--danger-solid);color:var(--on-brand);box-shadow:0 0 0 3px var(--surface);font-size:calc(var(--sfz-pitch-mark) * 0.55);font-weight:800}
+.sfz-pitch__label{position:absolute;top:calc(100% + 6px);left:50%;padding:2px 9px;border:1px solid var(--hairline);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink);font-size:max(11px,1.05cqw);font-weight:600;line-height:1.3;white-space:nowrap;transform:translateX(-50%)}
+.sfz-pitch__label--lost{top:50%;right:calc(100% + 8px);left:auto;border-color:var(--danger);color:var(--danger-ink);transform:translateY(-50%)}
+@container (max-width:560px){.sfz-pitch__label,.sfz-pitch__number{display:none}}
+/* Jemné pozadie stránky: 6 % obrázka, v tmavej téme ×1,3 (Ján Letko, 29. 11. 2026). Rodič: position:relative; isolation:isolate. */
+.sfz-pitch-backdrop{--sfz-pitch-backdrop-opacity:0.06;position:absolute;inset:0;z-index:-1;display:flex;justify-content:center;padding-top:var(--space-5);overflow:hidden;opacity:var(--sfz-pitch-backdrop-opacity);pointer-events:none}
+[data-theme="dark"] .sfz-pitch-backdrop{--sfz-pitch-backdrop-opacity:0.078}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sfz-pitch-backdrop{--sfz-pitch-backdrop-opacity:0.078}}
+.sfz-pitch-backdrop__landscape{display:none;width:min(100%,1400px)}
+.sfz-pitch-backdrop__portrait{width:100%}
+@media (min-width:640px){.sfz-pitch-backdrop__landscape{display:block}.sfz-pitch-backdrop__portrait{display:none}}

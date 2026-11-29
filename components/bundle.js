@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"SFZ","components":[{"name":"Button"},{"name":"IconButton"},{"name":"Input"},{"name":"Textarea"},{"name":"Select"},{"name":"Checkbox"},{"name":"Toggle"},{"name":"Card"},{"name":"Frame"},{"name":"Badge"},{"name":"Chip"},{"name":"Alert"},{"name":"Toast"},{"name":"Avatar"},{"name":"Skeleton"},{"name":"EmptyState"},{"name":"Stepper"},{"name":"Accordion"},{"name":"AccordionItem"},{"name":"ProgressBar"},{"name":"Tabs"},{"name":"SectionTabs"},{"name":"NavBar"},{"name":"TabBar"},{"name":"Modal"},{"name":"Drawer"},{"name":"MenuPanel"},{"name":"MenuSheet"},{"name":"BottomSheet"},{"name":"Breadcrumbs"},{"name":"SearchField"},{"name":"SearchResults"},{"name":"Table"},{"name":"DataTable"},{"name":"Calendar"},{"name":"Icon"}]} */
+/* @ds-bundle: {"format":4,"namespace":"SFZ","components":[{"name":"Button"},{"name":"IconButton"},{"name":"Input"},{"name":"Textarea"},{"name":"Select"},{"name":"Checkbox"},{"name":"Toggle"},{"name":"Card"},{"name":"Frame"},{"name":"Badge"},{"name":"Chip"},{"name":"Alert"},{"name":"Toast"},{"name":"Avatar"},{"name":"Skeleton"},{"name":"EmptyState"},{"name":"Stepper"},{"name":"Accordion"},{"name":"AccordionItem"},{"name":"ProgressBar"},{"name":"Tabs"},{"name":"SectionTabs"},{"name":"NavBar"},{"name":"TabBar"},{"name":"Modal"},{"name":"Drawer"},{"name":"MenuPanel"},{"name":"MenuSheet"},{"name":"BottomSheet"},{"name":"Breadcrumbs"},{"name":"SearchField"},{"name":"SearchResults"},{"name":"Table"},{"name":"DataTable"},{"name":"Calendar"},{"name":"PitchScene"},{"name":"Icon"}]} */
 
 var SFZ = (() => {
   var __create = Object.create;
@@ -68,6 +68,7 @@ var SFZ = (() => {
     MenuSheet: () => MenuSheet,
     Modal: () => Modal,
     NavBar: () => NavBar,
+    PitchScene: () => PitchScene,
     ProgressBar: () => ProgressBar,
     SearchField: () => SearchField,
     SearchResults: () => SearchResults,
@@ -634,6 +635,119 @@ var SFZ = (() => {
         }))
       );
     })));
+  }
+
+  // ../ds/project/components/src/pitch-scene-data.ts
+  var PITCH_W = 1200;
+  var PITCH_H = 820;
+  var PITCH_SHAPES = [
+    { part: "wall", tag: "rect", attrs: { x: 20, y: 20, width: 1160, height: 720, rx: 64 } },
+    { part: "seat", tag: "path", attrs: { d: "M120 40H1080M120 56H1080M120 72H1080" } },
+    { part: "seat", tag: "path", attrs: { d: "M120 702H1080M120 716H1080M120 730H1080" } },
+    { part: "seat", tag: "path", attrs: { d: "M48 110V650M72 110V650M96 110V650M120 110V650" } },
+    {
+      part: "seat",
+      tag: "path",
+      attrs: { d: "M1080 110V330M1104 110V330M1128 110V330M1152 110V330M1080 430V650M1104 430V650M1128 430V650M1152 430V650" }
+    },
+    { part: "gate", tag: "rect", attrs: { x: 1040, y: 338, width: 152, height: 84 } },
+    { part: "gate-line", tag: "path", attrs: { d: "M1040 338H1184M1040 422H1184" } },
+    { part: "box", tag: "rect", attrs: { x: 530, y: 28, width: 140, height: 50, rx: 12 } },
+    { part: "apron", tag: "rect", attrs: { x: 160, y: 90, width: 880, height: 596, rx: 20 } },
+    { part: "grass", tag: "rect", attrs: { x: 180, y: 108, width: 840, height: 544 } },
+    {
+      part: "stripes",
+      tag: "path",
+      attrs: { d: "M250 108h70v544h-70zM390 108h70v544h-70zM530 108h70v544h-70zM670 108h70v544h-70zM810 108h70v544h-70zM950 108h70v544h-70z" }
+    },
+    { part: "line", tag: "rect", attrs: { x: 180, y: 108, width: 840, height: 544 } },
+    { part: "line", tag: "path", attrs: { d: "M600 108V652" } },
+    { part: "line", tag: "circle", attrs: { cx: 600, cy: 380, r: 73.2 } },
+    { part: "dot", tag: "circle", attrs: { cx: 600, cy: 380, r: 3.5 } },
+    {
+      part: "line",
+      tag: "path",
+      attrs: { d: "M180 218.7H312V541.3H180M180 306.7H224V453.3H180M1020 218.7H888V541.3H1020M1020 306.7H976V453.3H1020" }
+    },
+    { part: "dot", tag: "circle", attrs: { cx: 268, cy: 380, r: 3 } },
+    { part: "dot", tag: "circle", attrs: { cx: 932, cy: 380, r: 3 } },
+    { part: "line", tag: "path", attrs: { d: "M312 321.5A73.2 73.2 0 0 1 312 438.5M888 321.5A73.2 73.2 0 0 0 888 438.5" } },
+    { part: "line", tag: "path", attrs: { d: "M180 350.7H164V409.3H180M1020 350.7H1036V409.3H1020" } },
+    {
+      part: "line",
+      tag: "path",
+      attrs: { d: "M188 108A8 8 0 0 1 180 116M1012 108A8 8 0 0 0 1020 116M180 644A8 8 0 0 1 188 652M1020 644A8 8 0 0 0 1012 652" }
+    },
+    { part: "tech", tag: "rect", attrs: { x: 416, y: 656, width: 128, height: 26, rx: 4 } },
+    { part: "tech", tag: "rect", attrs: { x: 656, y: 656, width: 128, height: 26, rx: 4 } },
+    { part: "bench", tag: "rect", attrs: { x: 436, y: 688, width: 88, height: 10, rx: 5 } },
+    { part: "bench", tag: "rect", attrs: { x: 676, y: 688, width: 88, height: 10, rx: 5 } },
+    { part: "ball", tag: "circle", attrs: { cx: 786, cy: 398, r: 7 } }
+  ];
+  var PITCH_TRAIL = {
+    part: "trail",
+    tag: "path",
+    attrs: { d: "M1120 380C1190 380 1196 560 1176 680S1150 760 1150 786" }
+  };
+  var PITCH_PLAYERS = [
+    [212, 380, 1],
+    [300, 230, 2],
+    [300, 330, 4],
+    [300, 430, 5],
+    [300, 530, 3],
+    [450, 280, 6],
+    [450, 380, 8],
+    [450, 480, 10],
+    [760, 250, 7],
+    [760, 380, 9],
+    [760, 510, 11]
+  ];
+  var PITCH_ROLES = [
+    { key: "coach", x: 480, y: 669, icon: "clipboard-list" },
+    { key: "teamManager", x: 720, y: 669, icon: "calendar" },
+    { key: "clubBoard", x: 600, y: 53, icon: "home" },
+    { key: "parents", x: 330, y: 56, icon: "users" },
+    { key: "fans", x: 870, y: 56, icon: "flag" },
+    { key: "volunteers", x: 1106, y: 380, icon: "handshake" },
+    { key: "mentor", x: 84, y: 560, icon: "compass" }
+  ];
+  var PITCH_ROLE_LABELS = {
+    coach: "Tr\xE9ner",
+    teamManager: "T\xEDmov\xFD mana\u017E\xE9r",
+    clubBoard: "Vedenie klubu",
+    parents: "Rodi\u010Dia",
+    fans: "Fan\xFA\u0161ikovia",
+    volunteers: "Dobrovo\u013En\xEDci",
+    mentor: "Mentor zv\xE4zu"
+  };
+  var PITCH_LOST = { x: 1150, y: 790 };
+  var PITCH_MARK = 0.031 * PITCH_W;
+  function pitchPoint(x, y, portrait) {
+    return portrait ? { x: PITCH_H - y, y: x } : { x, y };
+  }
+  function pitchPlace(x, y, portrait) {
+    const p = pitchPoint(x, y, portrait);
+    const [w, h] = portrait ? [PITCH_H, PITCH_W] : [PITCH_W, PITCH_H];
+    return { left: `${(p.x / w * 100).toFixed(2)}%`, top: `${(p.y / h * 100).toFixed(2)}%` };
+  }
+
+  // ../ds/project/components/src/pitch-scene.tsx
+  var React6 = __toESM(require_react());
+  var cx5 = (...a) => a.filter(Boolean).join(" ");
+  function Shape({ shape }) {
+    return React6.createElement(shape.tag, { className: `sfz-pitch__${shape.part}`, ...shape.attrs });
+  }
+  function PitchScene({
+    labels = false,
+    lost = false,
+    portrait = false,
+    roleLabels,
+    lostLabel = "Vy",
+    className,
+    ...rest
+  }) {
+    const names = { ...PITCH_ROLE_LABELS, ...roleLabels };
+    return /* @__PURE__ */ React6.createElement("div", { className: cx5("sfz-pitch", className), "aria-hidden": "true", ...rest }, /* @__PURE__ */ React6.createElement("svg", { viewBox: portrait ? `0 0 ${PITCH_H} ${PITCH_W}` : `0 0 ${PITCH_W} ${PITCH_H}`, focusable: "false" }, /* @__PURE__ */ React6.createElement("g", { transform: portrait ? `translate(${PITCH_H} 0) rotate(90)` : void 0 }, PITCH_SHAPES.map((s, i) => /* @__PURE__ */ React6.createElement(Shape, { key: i, shape: s })), lost && /* @__PURE__ */ React6.createElement(Shape, { shape: PITCH_TRAIL }))), PITCH_PLAYERS.map(([x, y, n]) => /* @__PURE__ */ React6.createElement("span", { key: n, className: "sfz-pitch__mark sfz-pitch__mark--player", style: pitchPlace(x, y, portrait) }, /* @__PURE__ */ React6.createElement("span", { className: "sfz-pitch__number" }, n))), PITCH_ROLES.map((r) => /* @__PURE__ */ React6.createElement("span", { key: r.key, className: "sfz-pitch__mark sfz-pitch__mark--role", style: pitchPlace(r.x, r.y, portrait) }, /* @__PURE__ */ React6.createElement(Icon, { name: r.icon }), labels && /* @__PURE__ */ React6.createElement("span", { className: "sfz-pitch__label" }, names[r.key]))), lost && /* @__PURE__ */ React6.createElement("span", { className: "sfz-pitch__mark sfz-pitch__mark--lost", style: pitchPlace(PITCH_LOST.x, PITCH_LOST.y, portrait) }, "?", labels && /* @__PURE__ */ React6.createElement("span", { className: "sfz-pitch__label sfz-pitch__label--lost" }, lostLabel)));
   }
   return __toCommonJS(index_exports);
 })();

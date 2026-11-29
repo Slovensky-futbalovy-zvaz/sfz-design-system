@@ -2,6 +2,16 @@
 
 Formát podľa [Keep a Changelog](https://keepachangelog.com/sk/1.1.0/), verzie podľa [SemVer](https://semver.org/lang/sk/).
 
+## [1.14.0] – 2026-11-29
+
+### Pridané
+- `PitchScene`: ilustrácia ihriska na štadióne s jedenástkou a s rolami klubu (tréner, tímový manažér, vedenie klubu, rodičia, fanúšikovia, dobrovoľníci, mentor zväzu). Props `labels` (názvy rolí), `lost` (návštevník mimo štadióna – stránka 404), `portrait` (na výšku), `roleLabels` (vlastné názvy rolí, predvolené slovenské) a `lostLabel`. Dekorácia (`aria-hidden`), len tokeny, svetlá aj tmavá téma. Štýly `.sfz-pitch*` v `bundle.css`, typy, dokumentácia, náhľad, ukážky a testy.
+- `.sfz-pitch-backdrop`: jemné ihrisko v pozadí stránky – 6 %, v tmavej téme ×1,3; na mobile na výšku, od 640 px na šírku.
+- `brand/ilustracie/ihrisko/`: hotové SVG ihriska na šírku a na výšku, svetlá a tmavá verzia, bez popisov – na slajdy a do dokumentov. Generuje ich `npm run build:ilustracie` z rovnakej kresby ako komponent (`components/src/pitch-scene-data.ts`); test stráži, že sú aktuálne.
+- Šablóny slajdov: voliteľné ihrisko v pozadí `slide--ihrisko` (6 %, v tmavej téme 7,8 %) na titule (zapnuté v `01-titul.html`) a predele; nový náhľad titulu.
+- ADR 0006 (ilustrácia ihriska), časť Ilustrácie v brand booku, doplnené `SlideTitle`, `SlideSection` a skill `sfz-prezentacia`.
+- Podnet: aplikácia Rozvoj klubu (jej PR #541) – schválený návrh „Ihrisko – pozadie a 404“, Ján Letko 29. 11. 2026.
+
 ## [1.13.0] – 2026-11-18
 
 ### Pridané

@@ -4,3 +4,4 @@ Modrý predel medzi blokmi prezentácie. Dodáte: číslo bloku a obdobie (eyebr
 
 - Každý blok prezentácie začína týmto slajdom; publikum tak vie, kde v príbehu je.
 - Text do dvoch riadkov. Ak je názov dlhší, skráťte názov, nie písmo.
+- Voliteľne ihrisko v pozadí ako na titule (`slide--ihrisko`, 6 %). Buď na všetkých predeloch prezentácie, alebo na žiadnom.

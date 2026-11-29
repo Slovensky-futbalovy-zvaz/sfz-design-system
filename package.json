@@ -1,6 +1,6 @@
 {
   "name": "@slovensky-futbalovy-zvaz/design-system",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "description": "Design systém Slovenského futbalového zväzu – tokeny, React komponenty, logá",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE.md",
@@ -36,6 +36,7 @@
     "build:tokens": "node scripts/build-tokens.mjs",
     "build:qr-logo": "node scripts/build-qr-logo.mjs",
     "build:ukazky": "node scripts/build-ukazky.mjs",
+    "build:ilustracie": "node scripts/build-ilustracie.mjs",
     "qr": "node scripts/qr.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
