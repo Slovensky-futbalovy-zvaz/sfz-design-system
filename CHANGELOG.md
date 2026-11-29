@@ -2,6 +2,11 @@
 
 Formát podľa [Keep a Changelog](https://keepachangelog.com/sk/1.1.0/), verzie podľa [SemVer](https://semver.org/lang/sk/).
 
+## [1.15.0] – 2026-11-29
+
+### Pridané
+- Logo projektu a aplikácie **Ihrisko** v `brand/logos/Ihrisko/` (nástupca aplikácie Rozvoj klubu): **A** podznačka (znak · IHRISKO · SFZ) – oficiálne logo projektu; **D** s ihriskom (znak SFZ na stredovom kruhu modrej dosky s čiarami ihriska + IHRISKO) – logo aplikácie, farebné, tmavé (biely názov) a biele, aj samostatná značka bez názvu; **ikona** (doska so znakom, od 48 px) a **malá ikona** (ihrisko bez znaku s výkopovým bodom, favicon 16 – 32 px). SVG + PNG, README s pravidlami. Znak a „SFZ“ z kriviek manuálu, názov z Gill Sans Nova SemiBold, čiary ihriska podľa `PitchScene` (ADR 0007). Podnet: premenovanie aplikácie Rozvoj klubu na Ihrisko (jej ADR 0089, krok C1), výber Jána Letka 29. 11. 2026.
+
 ## [1.14.1] – 2026-11-29
 
 ### Opravené

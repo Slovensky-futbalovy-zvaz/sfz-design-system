@@ -19,7 +19,7 @@ Prehliadateľná verzia (brand book so živými náhľadmi): artefakt **SFZ Desi
 | `components/bundle.css` | Štýly komponentov, používajú výhradne premenné z `tokens.css` |
 | `components/bundle.js` | UMD bundle `window.SFZ` pre stránky bez buildu (React 18 z CDN) |
 | `components/docs/` | Pravidlá použitia každého komponentu (props, kedy použiť, do/don't) |
-| `brand/logos/` | 16 značiek SFZ × farebná/čierna/biela, SVG + PNG; README každej skupiny má ochranné zóny. Navyše logo aplikácie Rozvoj klubu (`Rozvoj-klubu/`, ADR 0005) |
+| `brand/logos/` | 16 značiek SFZ × farebná/čierna/biela, SVG + PNG; README každej skupiny má ochranné zóny. Navyše logá aplikácie Rozvoj klubu (`Rozvoj-klubu/`, ADR 0005) a projektu a aplikácie Ihrisko (`Ihrisko/`, ADR 0007) |
 | `brand/ilustracie/` | Ilustrácie dizajn systému: ihrisko s rolami klubu (`ihrisko/`) na šírku a na výšku, svetlá a tmavá verzia, SVG na slajdy a do dokumentov (ADR 0006) |
 | `brand/fonts/` | Gill Sans Nova (Monotype) – písmo log manuálu, 43 rezov TTF; Graphik (Commercial Type) – písmo ročníkových log, 18 rezov TTF; podklad pre logá a tlač, nie webfont |
 | `docs/brand-book.md` | Pravidlá farieb, typografie, rozloženia, prístupnosti a tónu textu |
