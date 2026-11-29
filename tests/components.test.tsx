@@ -73,6 +73,7 @@ describe("komponenty sa vyrenderujú", () => {
     ["Breadcrumbs", () => <SFZ.Breadcrumbs items={[{ label: "Prehľad", href: "/" }, { label: "Oblasti" }]} />],
     ["SearchField", () => <SFZ.SearchField label="Hľadať" shortcut="⌘K" />],
     ["SearchResults", () => <SFZ.SearchResults listId="v" status="done" hits={hits} />],
+    ["PitchScene", () => <SFZ.PitchScene labels lost />],
   ];
   for (const [name, el] of cases) {
     it(name, () => {
@@ -308,5 +309,35 @@ describe("správanie", () => {
 
   it("nové ikony sú v sade", () => {
     for (const n of ["map", "map-pin", "compass", "book-open", "star", "flag", "handshake", "clipboard-list", "file-check", "sun", "moon", "monitor", "log-in", "external-link", "shield", "mail"]) expect(SFZ.ICON_PATHS[n], n).toBeTruthy();
+  });
+
+  it("PitchScene: dekorácia skrytá pred čítačkou, 11 hráčov, 7 rolí, popisy len s labels", () => {
+    const { container } = render(<SFZ.PitchScene className="vlastna" />);
+    const root = container.firstElementChild as HTMLElement;
+    expect(root.className).toBe("sfz-pitch vlastna");
+    expect(root.getAttribute("aria-hidden")).toBe("true");
+    expect(root.querySelector("svg")!.getAttribute("viewBox")).toBe("0 0 1200 820");
+    expect(root.querySelectorAll(".sfz-pitch__mark--player")).toHaveLength(11);
+    expect(root.querySelectorAll(".sfz-pitch__mark--role")).toHaveLength(7);
+    expect(root.querySelector(".sfz-pitch__label, .sfz-pitch__mark--lost, .sfz-pitch__trail")).toBeNull();
+    expect(root.querySelector("a, button, [tabindex]")).toBeNull();
+  });
+
+  it("PitchScene: slovenské názvy rolí, vlastné cez roleLabels, návštevník s lost", () => {
+    const { container } = render(<SFZ.PitchScene labels lost roleLabels={{ coach: "Coach" }} lostLabel="You" />);
+    const texts = [...container.querySelectorAll(".sfz-pitch__label")].map((e) => e.textContent);
+    expect(texts).toEqual(["Coach", "Tímový manažér", "Vedenie klubu", "Rodičia", "Fanúšikovia", "Dobrovoľníci", "Mentor zväzu", "You"]);
+    expect(container.querySelector(".sfz-pitch__trail")).toBeTruthy();
+    expect(container.querySelector(".sfz-pitch__mark--lost")!.textContent).toBe("?You");
+  });
+
+  it("PitchScene portrait: otočená kresba, značky v percentách otočeného obrázka", () => {
+    const { container } = render(<SFZ.PitchScene portrait />);
+    expect(container.querySelector("svg")!.getAttribute("viewBox")).toBe("0 0 820 1200");
+    expect(container.querySelector("svg > g")!.getAttribute("transform")).toBe("translate(820 0) rotate(90)");
+    // brankár (212, 380) je na výšku hore, pri ľavej bránkovej čiare
+    const keeper = container.querySelector(".sfz-pitch__mark--player") as HTMLElement;
+    expect(keeper.style.left).toBe("53.66%");
+    expect(keeper.style.top).toBe("17.67%");
   });
 });

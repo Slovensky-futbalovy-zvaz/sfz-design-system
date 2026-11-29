@@ -15,11 +15,12 @@ Prehliadateľná verzia (brand book so živými náhľadmi): artefakt **SFZ Desi
 | --- | --- |
 | `tokens/tokens.json` | Zdroj pravdy: farby (svetlá + tmavá téma), typografia, medzery, rádiusy, tiene, breakpointy, z‑index, animácie |
 | `tokens/tokens.css` | CSS premenné generované z `tokens.json` (`npm run build:tokens`), needitovať ručne |
-| `components/src/` | 25 React komponentov v TypeScripte (bez ďalších závislostí okrem Reactu) |
+| `components/src/` | 26 React komponentov v TypeScripte (bez ďalších závislostí okrem Reactu) |
 | `components/bundle.css` | Štýly komponentov, používajú výhradne premenné z `tokens.css` |
 | `components/bundle.js` | UMD bundle `window.SFZ` pre stránky bez buildu (React 18 z CDN) |
 | `components/docs/` | Pravidlá použitia každého komponentu (props, kedy použiť, do/don't) |
 | `brand/logos/` | 16 značiek SFZ × farebná/čierna/biela, SVG + PNG; README každej skupiny má ochranné zóny. Navyše logo aplikácie Rozvoj klubu (`Rozvoj-klubu/`, ADR 0005) |
+| `brand/ilustracie/` | Ilustrácie dizajn systému: ihrisko s rolami klubu (`ihrisko/`) na šírku a na výšku, svetlá a tmavá verzia, SVG na slajdy a do dokumentov (ADR 0006) |
 | `brand/fonts/` | Gill Sans Nova (Monotype) – písmo log manuálu, 43 rezov TTF; Graphik (Commercial Type) – písmo ročníkových log, 18 rezov TTF; podklad pre logá a tlač, nie webfont |
 | `docs/brand-book.md` | Pravidlá farieb, typografie, rozloženia, prístupnosti a tónu textu |
 | `docs/grafy/` | Vzory grafov (pruhový, čiarový, podiely, heatmapa, odchýlka, bodový, tok, karty ukazovateľov) a máp (body, kartogram, trasa, hustota), farby podľa úlohy, téma pre ECharts a štýl pre MapLibre |
@@ -36,7 +37,7 @@ Prehliadateľná verzia (brand book so živými náhľadmi): artefakt **SFZ Desi
 
 - **Ovládacie prvky:** `Button`, `IconButton`
 - **Formuláre:** `Input`, `Textarea`, `Select`, `Checkbox`, `Toggle`, obal `Field`
-- **Obsah:** `Card`, `Frame` (rám bloku obsahu), `Badge`, `Chip`, `Avatar`, `Accordion`, `Icon` (Lucide)
+- **Obsah:** `Card`, `Frame` (rám bloku obsahu), `Badge`, `Chip`, `Avatar`, `Accordion`, `Icon` (Lucide), `PitchScene` (ihrisko s rolami klubu – pozadie a stránka 404)
 - **Spätná väzba:** `Alert`, `Toast`, `Skeleton`, `EmptyState`, `ProgressBar`
 - **Navigácia:** `Tabs`, `SectionTabs` (podstránky sekcie ako kapsule), `NavBar` (desktop), `TabBar` (mobil), `Stepper`, `MenuSheet` / `MenuPanel` (celé menu), `Breadcrumbs`, `SearchField` a `SearchResults` (hľadanie v hlavičke)
 - **Prekrytia:** `Modal` (na mobile sheet zdola), `Drawer`, `BottomSheet` (mobil, nad TabBarom)
@@ -56,13 +57,13 @@ Balík `@slovensky-futbalovy-zvaz/design-system` sa publikuje automaticky pri ka
 Inštalácia pod skráteným menom `@sfz/design-system` (alias, importy v kóde ostávajú rovnaké):
 
 ```bash
-npm install @sfz/design-system@npm:@slovensky-futbalovy-zvaz/design-system@^1.13.0
+npm install @sfz/design-system@npm:@slovensky-futbalovy-zvaz/design-system@^1.14.0
 ```
 
 ### Varianta B – priamo z gitu (bez tokenu)
 
 ```bash
-npm install github:Slovensky-futbalovy-zvaz/sfz-design-system#v1.13.0
+npm install github:Slovensky-futbalovy-zvaz/sfz-design-system#v1.14.0
 ```
 
 ```js
@@ -117,7 +118,7 @@ Skopírujte potrebné súbory z `brand/logos/<skupina>/` do `public/brand/` a vk
 
 ![Šablóny slajdov](templates/prezentacie/nahlady/01-titul.png)
 
-V `templates/prezentacie/` je 9 šablón slajdov 1920×1080 (titul, predel, obsah s lekciou, čísla, časová os, citát, záver s QR kódom, zvislá časová os, čísla s rozpisom). Otvorte `index.html` v prehliadači, vyberte šablónu, nahraďte texty v [hranatých zátvorkách] a uložte do PDF cez Tlačiť → Uložiť ako PDF.
+V `templates/prezentacie/` je 9 šablón slajdov 1920×1080 (titul, predel, obsah s lekciou, čísla, časová os, citát, záver s QR kódom, zvislá časová os, čísla s rozpisom). Otvorte `index.html` v prehliadači, vyberte šablónu, nahraďte texty v [hranatých zátvorkách] a uložte do PDF cez Tlačiť → Uložiť ako PDF. Titul a predel môžu mať jemné ihrisko v pozadí (trieda `slide--ihrisko`, krytosť 6 %); hotové SVG na vloženie do iných prezentácií sú v `brand/ilustracie/ihrisko/`.
 
 V Claude sa prezentácie tvoria v Claude Slides s artefaktom SFZ Design System. Skill [`sfz-prezentacia`](docs/skills/sfz-prezentacia/SKILL.md) zabezpečí, že Claude systém použije automaticky. Prenos artefaktu a skillu do iného konta (napr. firemného) popisuje [`docs/prenos-do-firemneho-konta.md`](docs/prenos-do-firemneho-konta.md).
 
@@ -131,6 +132,7 @@ npm run build:tokens   # tokens.json → tokens.css
 npm run typecheck      # TypeScript
 npm run lint           # ESLint: TypeScript, React, Hooks, prístupnosť (jsx-a11y)
 npm run build:ukazky   # po zmene náhľadov: obnoví docs/ukazky/index.html
+npm run build:ilustracie  # po zmene kresby ihriska alebo tokenov: obnoví SVG v brand/ilustracie/ihrisko/ (Node ≥ 23.6)
 npm test               # Vitest: tokeny, kontrast, render a správanie komponentov
 npm run check          # všetko naraz
 npm run qr -- "https://futbalsfz.sk" --tvar kruh -o qr.svg   # QR kód SFZ (alebo tools/qr/index.html)
