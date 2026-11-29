@@ -2,6 +2,11 @@
 
 Formát podľa [Keep a Changelog](https://keepachangelog.com/sk/1.1.0/), verzie podľa [SemVer](https://semver.org/lang/sk/).
 
+## [1.14.1] – 2026-11-29
+
+### Opravené
+- `.sfz-pitch-backdrop`: ihrisko v pozadí sa už nenaťahuje na výšku celej stránky (`align-items: flex-start`). Pozadie je `display: flex`, takže obrázok dostal výšku stránky, kým kresba ostala v pomere 1200 × 820 – značky hráčov a rolí (v percentách obrázka) ušli mimo kresbu, na mobile až o tisíce pixelov nižšie. Náhľad v artefakte to neukázal, lebo jeho rámik bol nižší ako obrázok. Zistené pri prechode aplikácie Rozvoj klubu na `PitchScene` z balíka.
+
 ## [1.14.0] – 2026-11-29
 
 ### Pridané

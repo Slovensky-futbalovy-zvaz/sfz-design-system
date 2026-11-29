@@ -2,6 +2,14 @@
 
 Pracovný denník repozitára. Najnovší záznam hore. E‑maily, tokeny a ID sú v zápisoch maskované.
 
+## 2026-11-29 – v1.14.1: pozadie ihriska sa nenaťahuje
+
+**Čo sa urobilo**
+- `.sfz-pitch-backdrop` dostal `align-items: flex-start`; test v `tests/ilustracie.test.ts` to stráži (overené vrátením opravy – test padne).
+
+**Čo nefungovalo a prečo**
+- V 1.14.0 bolo pozadie `display: flex` s predvoleným `align-items: stretch`: na dlhej stránke dostal obrázok `.sfz-pitch` výšku celej stránky, SVG ostalo v pomere 1200 × 820 a značky (v percentách obrázka) ušli mimo kresbu – na mobile až ~3 600 px nadol. Náhľad v artefakte to neukázal (rámik nižší ako obrázok); prišlo sa na to pri prechode Rozvoja klubu na balík (jeho PR #547 to zatiaľ prepisuje v `page-frame.css`).
+
 ## 2026-11-29 – v1.14.0: ilustrácia ihriska (`PitchScene`)
 
 **Čo sa urobilo**
