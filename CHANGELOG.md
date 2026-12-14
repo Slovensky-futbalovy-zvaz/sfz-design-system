@@ -2,6 +2,11 @@
 
 Formát podľa [Keep a Changelog](https://keepachangelog.com/sk/1.1.0/), verzie podľa [SemVer](https://semver.org/lang/sk/).
 
+## [1.15.1] – 2026-12-14
+
+### Opravené
+- `.sfz-modal__foot`: tlačidlá v päte okna sa zalamujú (`flex-wrap: wrap`). Od 640 px stoja v jednom riadku vpravo bez zalamovania, takže pri viacerých tlačidlách vyšli mimo okna na obe strany. Na mobile (stĺpec) sa nič nemení. Podnet: aplikácia Ihrisko – detail aktivity má až sedem tlačidiel; v produkcii pri okne 560 px začínalo prvé na -27 px (jej PR #687, Ján Letko 13. 12. 2026; aplikácia to dovtedy prepisuje v `globals.css`).
+
 ## [1.15.0] – 2026-11-29
 
 ### Pridané
