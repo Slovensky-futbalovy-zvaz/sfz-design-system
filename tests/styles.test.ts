@@ -19,6 +19,12 @@ describe("štýly komponentov (bundle.css)", () => {
     expect(pravidlo(".sfz-avatar img")).toMatch(/width:100%;height:100%/);
   });
 
+  it("Modal: tlačidlá v päte sa zalamujú a nevyjdú mimo okna", () => {
+    // Od 640 px je päta v riadku; bez zalamovania pretieklo sedem tlačidiel
+    // okno na obe strany (hlásené z Ihriska, 13. 12. 2026).
+    expect(pravidlo(".sfz-modal__foot")).toMatch(/flex-wrap:wrap/);
+  });
+
   it("SectionTabs: kapsule s dotykovou plochou, pás sa posúva bez posuvníka", () => {
     expect(pravidlo(".sfz-sectiontab")).toMatch(/min-height:var\(--touch-target\)/);
     expect(pravidlo(".sfz-sectiontab")).toMatch(/border-radius:var\(--radius-pill\)/);

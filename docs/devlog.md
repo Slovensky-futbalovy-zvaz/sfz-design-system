@@ -2,6 +2,14 @@
 
 Pracovný denník repozitára. Najnovší záznam hore. E‑maily, tokeny a ID sú v zápisoch maskované.
 
+## 2026-12-14 – v1.15.1: päta okna sa zalamuje
+
+**Čo sa urobilo**
+- `.sfz-modal__foot` dostal `flex-wrap: wrap`; test v `tests/styles.test.ts` to stráži. Popis v `components/docs/Modal.md`.
+
+**Čo nefungovalo a prečo**
+- Od 640 px je päta `flex-direction: row` bez zalamovania a tlačidlá majú `width: auto`, takže pri viacerých tlačidlách pretiekli okno na obe strany (`justify-content: flex-end`). Prišlo sa na to v aplikácii Ihrisko pri detaile aktivity so siedmimi tlačidlami (jej PR #687, kde je oprava zatiaľ prepisom a e2e testom).
+
 ## 2026-11-29 – v1.15.0: logo Ihrisko
 
 **Čo sa urobilo**
