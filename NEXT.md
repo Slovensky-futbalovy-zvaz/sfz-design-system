@@ -1,6 +1,6 @@
 # NEXT – otvorené body
 
-Stav k 29. 11. 2026 (v1.15.0). Pred tvrdením, že bod je otvorený, overte `git log`.
+Stav k 14. 12. 2026 (v1.15.1). Pred tvrdením, že bod je otvorený, overte `git log`.
 
 ## Rozhodnúť
 - [ ] **Podmienky použitia (`LICENSE.md`)**: dať na kontrolu právnemu oddeleniu SFZ. Od 17. 11. 2026 (Ján Letko) bez súhlasu SFZ smú obsah používať a upravovať len zamestnanci SFZ; zmluvní partneri potrebujú písomný súhlas.
@@ -30,5 +30,6 @@ Stav k 29. 11. 2026 (v1.15.0). Pred tvrdením, že bod je otvorený, overte `git
 
 ## Synchronizácia s artefaktom
 - Zmeny tokenov, komponentov a log robiť tu; do artefaktu SFZ Design System ich prenášať pri vydaní novej verzie (mapovanie v `docs/artefakt/README.md`). Písma z `brand/fonts/` a `LICENSE.md` sa neprenášajú.
+- [x] Artefakt zodpovedá v1.15.1 (14. 12. 2026, verzia artefaktu 52): zalamovanie päty okna Modal (`bundle.css`, popis Modal).
 - [x] Artefakt zodpovedá v1.15.0 (29. 11. 2026, verzia artefaktu 50): logo Ihrisko ako skupina `Ihrisko-logo`, riadok v brand booku.
 - [x] Artefakt zodpovedá v1.14.0 (29. 11. 2026, verzia artefaktu 48): ikony z v1.13.0, `PitchScene` so zdrojmi, náhľadom a README, SVG ihriska ako skupina assetov `Ihrisko`.

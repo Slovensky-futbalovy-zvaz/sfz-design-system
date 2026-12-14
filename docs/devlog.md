@@ -7,6 +7,9 @@ Pracovný denník repozitára. Najnovší záznam hore. E‑maily, tokeny a ID s
 **Čo sa urobilo**
 - `.sfz-modal__foot` dostal `flex-wrap: wrap`; test v `tests/styles.test.ts` to stráži. Popis v `components/docs/Modal.md`.
 
+**Artefakt**
+- Artefakt SFZ Design System (verzia 52) zodpovedá v1.15.1: nahratý `components/bundle.css` a `components/Modal/README.md`, v indexe `lastChange`. Pred nahratím sa `bundle.css` a popis Modal v artefakte zhodovali s v1.15.0 (sha256).
+
 **Čo nefungovalo a prečo**
 - Od 640 px je päta `flex-direction: row` bez zalamovania a tlačidlá majú `width: auto`, takže pri viacerých tlačidlách pretiekli okno na obe strany (`justify-content: flex-end`). Prišlo sa na to v aplikácii Ihrisko pri detaile aktivity so siedmimi tlačidlami (jej PR #687, kde je oprava zatiaľ prepisom a e2e testom).
 
